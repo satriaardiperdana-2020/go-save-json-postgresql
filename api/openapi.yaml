@@ -1,0 +1,108 @@
+openapi: 3.1.0
+info:
+  title: GO JSON POSTGRESQL
+  description: API for managing Save JSON to PostgreSQL Field
+  version: 1.0.0
+
+paths:
+  /api/v1/transaction-order-products:
+    post:
+      summary: Create a new transaction order product
+      operationId: createTransactionOrderProduct
+      tags:
+        - Transaction Order Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransactionOrderProductRequest'
+      responses:
+        '201':
+          description: Created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionOrderProductResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/transaction-order-products/{tbtop_id}:
+    get:
+      summary: Get transaction order product by ID
+      operationId: getTransactionOrderProduct
+      tags:
+        - Transaction Order Products
+      parameters:
+        - name: tbtop_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionOrderProductResponse'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    CreateTransactionOrderProductRequest:
+      type: object
+      required:
+        - tbtop_note
+      properties:
+        tbtop_note:
+          type: object
+          description: JSON data for the transaction order product note
+          example:
+            product_name: "Laptop"
+            quantity: 2
+            price: 15000000
+
+    TransactionOrderProductResponse:
+      type: object
+      properties:
+        tbtop_id:
+          type: integer
+          format: int64
+          example: 1
+        tbtop_note:
+          type: object
+          example:
+            product_name: "Laptop"
+            quantity: 2
+            price: 15000000
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: "Invalid request"
+  
