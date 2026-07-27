@@ -5,8 +5,8 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/yourusername/transaction-api/internal/config"
-	"github.com/yourusername/transaction-api/internal/db"
+	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/config"
+	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/db"
 )
 
 type Store struct {
