@@ -1,6 +1,6 @@
 # api/generate.yaml
 package: api
-output: internal/api/openapi.gen.go
+output: ../internal/api/openapi.gen.go
 generate:
   echo-server: true
   strict-server: true

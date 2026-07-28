@@ -6,11 +6,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/config"
-	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/db"
+	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/repository/postgresql"
 )
 
 type Store struct {
-	*db.Queries
+	*postgresql.Queries
 	pool *pgxpool.Pool
 }
 
@@ -33,7 +33,7 @@ func NewConnection(cfg *config.Config) (*pgxpool.Pool, error) {
 // NewStore creates a new Store with queries
 func NewStore(pool *pgxpool.Pool) *Store {
 	return &Store{
-		Queries: db.New(pool),
+		Queries: postgresql.New(pool),
 		pool:    pool,
 	}
 }

@@ -1,11 +1,13 @@
-openapi: 3.1.0
+openapi: 3.0.0
 info:
   title: GO JSON POSTGRESQL
   description: API for managing Save JSON to PostgreSQL Field
   version: 1.0.0
 
+servers:
+  - url: /api/v1
 paths:
-  /api/v1/transaction-order-products:
+  /transaction-order-products:
     post:
       summary: Create a new transaction order product
       operationId: createTransactionOrderProduct
@@ -94,6 +96,7 @@ components:
           example: 1
         tbtop_note:
           type: object
+          additionalProperties: true
           example:
             product_name: "Laptop"
             quantity: 2

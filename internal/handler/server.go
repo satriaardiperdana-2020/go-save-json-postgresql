@@ -7,7 +7,7 @@ import (
 	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/store"
 )
 
-// Server implements the generated StrictServerInterface by delegating to specific handlers.
+// Server implements the generated StrictServerInterface by delegating to specific handler.
 type Server struct {
 	Store            *store.Store
 	TransactionOrder *TransactionOrderHandler

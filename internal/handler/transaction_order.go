@@ -6,8 +6,9 @@ import (
 	"net/http"
 
 	"github.com/labstack/echo/v4"
-	"github.com/yourusername/transaction-api/internal/api"
-	"github.com/yourusername/transaction-api/internal/store"
+
+	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/api"
+	"github.com/satriaardiperdana-2020/go-save-json-postgresql/internal/store"
 )
 
 type TransactionOrderHandler struct {
@@ -23,23 +24,22 @@ func (h *TransactionOrderHandler) CreateTransactionOrderProduct(ctx context.Cont
 	}
 
 	// Insert into database
-	result, err := h.Store.Queries.InsertTransactionOrderProduct(ctx, noteBytes)
+	result, err := h.Store.InsertTransactionOrderProduct(ctx, noteBytes)
 	if err != nil {
 		return nil, echo.NewHTTPError(http.StatusInternalServerError, err.Error())
 	}
 
 	// Parse the JSON note for response
-	var noteResponse interface{}
+	var noteResponse map[string]interface{}
 	if err := json.Unmarshal(result.TbtopNote, &noteResponse); err != nil {
 		return nil, echo.NewHTTPError(http.StatusInternalServerError, "Failed to process response")
 	}
 
-	return api.CreateTransactionOrderProduct201JSONResponse(
-		api.TransactionOrderProductResponse{
-			TbtopId:   &result.TbtopID,
-			TbtopNote: &noteResponse,
-		},
-	), nil
+	// ✅ FIXED: Create response directly without nested struct
+	return api.CreateTransactionOrderProduct201JSONResponse{
+		TbtopId:   &result.TbtopID,
+		TbtopNote: &noteResponse,
+	}, nil
 }
 
 // GetTransactionOrderProduct retrieves a transaction order product by ID.
@@ -53,15 +53,14 @@ func (h *TransactionOrderHandler) GetTransactionOrderProduct(ctx context.Context
 	}
 
 	// Parse the JSON note for response
-	var noteResponse interface{}
+	var noteResponse map[string]interface{}
 	if err := json.Unmarshal(result.TbtopNote, &noteResponse); err != nil {
 		return nil, echo.NewHTTPError(http.StatusInternalServerError, "Failed to process response")
 	}
 
-	return api.GetTransactionOrderProduct200JSONResponse(
-		api.TransactionOrderProductResponse{
-			TbtopId:   &result.TbtopID,
-			TbtopNote: &noteResponse,
-		},
-	), nil
+	// ✅ FIXED: Create response directly without nested struct
+	return api.GetTransactionOrderProduct200JSONResponse{
+		TbtopId:   &result.TbtopID,
+		TbtopNote: &noteResponse,
+	}, nil
 }

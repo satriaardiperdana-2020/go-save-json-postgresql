@@ -15,7 +15,7 @@ import (
 
 func main() {
 	// Load configuration from YAML file
-	cfg, err := config.Load("config-development.yml")
+	cfg, err := config.Load("config-development.yaml")
 	if err != nil {
 		log.Fatal("Failed to load config:", err)
 	}
@@ -49,19 +49,26 @@ func main() {
 
 	// CORS configuration
 	e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
-		AllowOrigins:     []string{"http://localhost:5173", "http://localhost:3000"},
+		AllowOrigins:     []string{"*"},
 		AllowMethods:     []string{http.MethodGet, http.MethodPost, http.MethodPut, http.MethodDelete, http.MethodPatch, http.MethodOptions},
 		AllowHeaders:     []string{"Content-Type", "Authorization"},
 		AllowCredentials: true,
 		MaxAge:           300,
 	}))
 
-	// API v1 group
-	apiGroup := e.Group("/api/v1")
+	// ✅ FIX: Create StrictHandler with empty BaseURL
+	strictHandler := api.NewStrictHandler(server, []api.StrictMiddlewareFunc{})
 
-	// Register strict handler from oapi-codegen
-	strictHandler := api.NewStrictHandler(server, nil)
-	api.RegisterHandlers(apiGroup, strictHandler)
+	// ✅ Register directly on Echo without API group
+	// The paths in generated code already include /api/v1
+	api.RegisterHandlers(e, strictHandler)
+
+	// Debug: Print registered routes
+	log.Println("=== Registered Routes ===")
+	for _, route := range e.Routes() {
+		log.Printf("  %-6s %s", route.Method, route.Path)
+	}
+	log.Println("=========================")
 
 	// Start server
 	log.Printf("Server starting on port %s", cfg.Server.Port)
